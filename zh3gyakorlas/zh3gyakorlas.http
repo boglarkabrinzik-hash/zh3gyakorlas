@@ -1,0 +1,6 @@
+@zh3gyakorlas_HostAddress = http://localhost:5102
+
+GET {{zh3gyakorlas_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
