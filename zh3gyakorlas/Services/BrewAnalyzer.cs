@@ -1,17 +1,14 @@
 ﻿namespace zh3gyakorlas.Services
 {
-   
-    
+
         public class BrewAnalyzer
         {
-            // EY% = (víz - 2 * dózis) * TDS% / dózis
             public static double ExtractionYield(double dozis, double viz, double tds)
             {
                 double ital = viz - 2 * dozis;
                 return ital * tds / dozis;
             }
 
-            // F = 100 * e^( -(napok - 14)^2 / 200 )
             public static double Freshness(int napok)
             {
                 double elteres = napok - 14;

@@ -3,15 +3,12 @@ using zh3gyakorlas.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Text.RegularExpressions;
 
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-
 namespace zh3gyakorlas.Controllers
 {
     [Route("api/coffees")]
     [ApiController]
     public class CoffeesController : ControllerBase
     {
-        // GET api/coffees – teljes tábla (3p)
         [HttpGet]
         public IActionResult Get()
         {
@@ -19,7 +16,6 @@ namespace zh3gyakorlas.Controllers
             return Ok(context.Coffees.ToList());
         }
 
-        // GET api/coffees/5 – egy rekord (2p)
         [HttpGet("{id}")]
         public IActionResult Get(int id)
         {
@@ -33,7 +29,6 @@ namespace zh3gyakorlas.Controllers
             }
             return Ok(kave);
         }
-        // GET api/coffees/search/jázmin
         [HttpGet("search/{izjegy}")]
         public IActionResult Search(string izjegy)
         {
@@ -59,8 +54,6 @@ namespace zh3gyakorlas.Controllers
             return Ok(talalatok);
         }
 
-
-        // POST api/coffees/5/score/88.5
         [HttpPost("{id}/score/{pont}")]
         public IActionResult UpdateScore(int id, decimal pont)
         {
@@ -77,13 +70,11 @@ namespace zh3gyakorlas.Controllers
             return Ok(kave);
         }
 
-        // PUT api/<CoffeesController>/5
         [HttpPut("{id}")]
         public void Put(int id, [FromBody] string value)
         {
         }
 
-        // DELETE api/<CoffeesController>/5
         [HttpDelete("{id}")]
         public void Delete(int id)
         {

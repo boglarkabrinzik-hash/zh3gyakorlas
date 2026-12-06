@@ -1,9 +1,3 @@
--- =============================================================
---  KavezoDb – Specialty kávé napló (3. ZH, hozott anyag)
---  Futtatás: SSMS / Azure Data Studio / VS SQL Server Object Explorer
---  LocalDB-n:  sqlcmd -S "(localdb)\MSSQLLocalDB" -i kavezo.sql
--- =============================================================
-
 IF DB_ID('KavezoDb') IS NULL
     CREATE DATABASE KavezoDb;
 GO
@@ -16,7 +10,6 @@ DROP TABLE IF EXISTS Roasters;
 DROP TABLE IF EXISTS Origins;
 GO
 
--- Származási régiók (koordinátával – a weboldal ez alapján kéri le az időjárást)
 CREATE TABLE Origins (
     Id         INT IDENTITY(1,1) PRIMARY KEY,
     Country    NVARCHAR(60)  NOT NULL,
@@ -29,7 +22,6 @@ CREATE TABLE Origins (
     CONSTRAINT CK_Origins_Lon      CHECK (Longitude BETWEEN -180 AND 180)
 );
 
--- Pörkölők
 CREATE TABLE Roasters (
     Id       INT IDENTITY(1,1) PRIMARY KEY,
     Name     NVARCHAR(80) NOT NULL,
@@ -38,18 +30,17 @@ CREATE TABLE Roasters (
     CONSTRAINT UQ_Roasters_Name UNIQUE (Name)
 );
 
--- Kávék (babok)
 CREATE TABLE Coffees (
     Id            INT IDENTITY(1,1) PRIMARY KEY,
     Name          NVARCHAR(100) NOT NULL,
     OriginId      INT NOT NULL,
     RoasterId     INT NOT NULL,
-    Process       NVARCHAR(30)  NOT NULL,          -- washed / natural / honey / anaerobic
-    RoastLevel    NVARCHAR(20)  NOT NULL,          -- light / medium / dark
+    Process       NVARCHAR(30)  NOT NULL,
+    RoastLevel    NVARCHAR(20)  NOT NULL,
     RoastDate     DATE          NOT NULL,
     PriceHuf250g  INT           NOT NULL,
-    ScaScore      DECIMAL(4,1)  NOT NULL,          -- SCA cupping pontszám
-    TastingNotes  NVARCHAR(200) NULL,              -- pl. "áfonya, jázmin, tejcsokoládé"
+    ScaScore      DECIMAL(4,1)  NOT NULL,
+    TastingNotes  NVARCHAR(200) NULL,
     CONSTRAINT FK_Coffees_Origins  FOREIGN KEY (OriginId)  REFERENCES Origins(Id),
     CONSTRAINT FK_Coffees_Roasters FOREIGN KEY (RoasterId) REFERENCES Roasters(Id),
     CONSTRAINT CK_Coffees_Score    CHECK (ScaScore BETWEEN 0 AND 100),
@@ -57,16 +48,15 @@ CREATE TABLE Coffees (
     CONSTRAINT CK_Coffees_Roast    CHECK (RoastLevel IN ('light','medium','dark'))
 );
 
--- Főzések (napló)
 CREATE TABLE Brews (
     Id          INT IDENTITY(1,1) PRIMARY KEY,
     CoffeeId    INT NOT NULL,
-    Method      NVARCHAR(30) NOT NULL,             -- V60, AeroPress, Chemex, Espresso...
-    DoseG       DECIMAL(5,1) NOT NULL,             -- őrlemény (g)
-    WaterG      DECIMAL(6,1) NOT NULL,             -- víz (g)
+    Method      NVARCHAR(30) NOT NULL,
+    DoseG       DECIMAL(5,1) NOT NULL,
+    WaterG      DECIMAL(6,1) NOT NULL,
     BrewTimeSec INT          NOT NULL,
-    Tds         DECIMAL(4,2) NULL,                 -- refraktométerrel mért TDS %
-    Rating      TINYINT      NOT NULL,             -- saját értékelés 1-10
+    Tds         DECIMAL(4,2) NULL,
+    Rating      TINYINT      NOT NULL,
     BrewedAt    DATETIME2    NOT NULL CONSTRAINT DF_Brews_BrewedAt DEFAULT SYSDATETIME(),
     CONSTRAINT FK_Brews_Coffees FOREIGN KEY (CoffeeId) REFERENCES Coffees(Id) ON DELETE CASCADE,
     CONSTRAINT CK_Brews_Dose   CHECK (DoseG > 0),

@@ -1,5 +1,4 @@
-﻿// ---------- 1. Kávékártyák ----------
-function kavekMegjelenitese() {
+﻿function kavekMegjelenitese() {
     var keresett = document.getElementById("szuro").value;
     var lista = document.getElementById("kaveLista");
     lista.innerHTML = "";
@@ -35,7 +34,6 @@ document.getElementById("szuro").addEventListener("input", () => {
     kavekMegjelenitese();
 })
 
-// ---------- 2. Főzési napló ----------
 function naploBetoltese() {
     fetch("api/brews").then(v => v.json()).then(o => {
         var tabla = document.getElementById("tb_naplo");
@@ -60,7 +58,6 @@ function naploBetoltese() {
     })
 }
 
-// ---------- Indulás: régiók → kávék → napló ----------
 fetch("api/origins").then(v => v.json()).then(o => {
     regiok = o;
     fetch("api/coffees").then(v => v.json()).then(o2 => {

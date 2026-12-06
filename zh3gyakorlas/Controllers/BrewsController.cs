@@ -3,8 +3,6 @@ using zh3gyakorlas.Models;
 using Microsoft.AspNetCore.Mvc;
 using zh3gyakorlas.Services;
 
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-
 namespace zh3gyakorlas.Controllers
 {
     [Route("api/brews")]
@@ -21,8 +19,6 @@ namespace zh3gyakorlas.Controllers
             return Ok(fozesek.ToList());
         }
 
-
-        // GET api/brews/3/analysis
         [HttpGet("{id}/analysis")]
         public IActionResult Analysis(int id)
         {
@@ -90,16 +86,14 @@ namespace zh3gyakorlas.Controllers
 
             context.Brews.Add(fozes);
             context.SaveChanges();
-            return Ok();      // ÜRESEN! Ha a fozes-t adod vissza: 500-as hiba (kávé ↔ főzés körbe mutat)
+            return Ok();
         }
 
-        // PUT api/<BrewsController>/5
         [HttpPut("{id}")]
         public void Put(int id, [FromBody] string value)
         {
         }
 
-        // DELETE api/brews/3
         [HttpDelete("{id}")]
         public IActionResult Delete(int id)
         {
