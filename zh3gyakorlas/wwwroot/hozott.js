@@ -1,20 +1,6 @@
-// =============================================================
-//  hozott.js – HOZOTT ANYAG (előre megírva, Moodle-ba feltöltve)
-//  A kiírás szerint itt NEM lehet DOM-feltöltő kód!
-//  Ezért ez a fájl semmit nem ír az oldalba (nincs createElement,
-//  innerHTML, appendChild), csak "egyéb funkcionalitás" van benne:
-//    - szűrés logikája (igaz/hamis)
-//    - új főzés ellenőrzése és mentése (POST)
-//    - törlés megerősítéssel (DELETE)
-//    - főzés elemzése felugró ablakban (alert)
-//  Az oldalt a vizsga.js tölti fel (azt a ZH-n kell megírni).
-// =============================================================
-
-// ezeket a vizsga.js tölti fel az API-ból
 var kavek = [];
 var regiok = [];
 
-// ---------- segédfüggvények ----------
 function regioNeve(id) {
     for (var i = 0; i < regiok.length; i++) {
         if (regiok[i].id == id) {
@@ -33,13 +19,11 @@ function kaveNeve(id) {
     return "";
 }
 
-// ---------- szűrés: illik-e a kávé a keresett szóra ----------
 function szuresreIllik(kave, keresett) {
     var szoveg = (kave.name + " " + kave.tastingNotes + " " + regioNeve(kave.originId)).toLowerCase();
     return szoveg.includes(keresett.toLowerCase());
 }
 
-// ---------- új főzés: ellenőrzés + mentés ----------
 function fozesEllenorzese(adag, viz, ido, ertekeles) {
     if (adag == "" || viz == "" || ido == "" || ertekeles == "") {
         return "Tölts ki minden kötelező mezőt!";
@@ -83,25 +67,23 @@ document.getElementById("mentesGomb").addEventListener("click", () => {
         body: JSON.stringify(fozesData)
     }).then(v => {
         if (v.ok) {
-            naploBetoltese();   // a vizsga.js-ben van
+            naploBetoltese();
         } else {
             alert("Hibás adatok!");
         }
     })
 })
 
-// ---------- törlés megerősítéssel ----------
 function torles(id) {
     if (confirm("Biztosan törlöd ezt a főzést?")) {
         fetch(`api/brews/${id}`, {
             method: "DELETE"
         }).then(v => {
-            naploBetoltese();   // a vizsga.js-ben van
+            naploBetoltese();
         })
     }
 }
 
-// ---------- elemzés felugró ablakban ----------
 function elemzes(id) {
     fetch(`api/brews/${id}/analysis`).then(v => v.json()).then(o => {
         alert("Kioldási arány: " + o.kioldasiArany + "% (ideális: 18–22%)\n" +
